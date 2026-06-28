@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏆 Porra Mundial 2026 - Eliminatorias</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #005f73;
+            --secondary: #0a9396;
+            --accent: #e9d8a6;
+            --win: #2a9d8f;
+            --method: #94d2bd;
+            --bg: #f4f1de;
+            --text: #264653;
+        }
+
+        body {
+            margin: 0; padding: 0; font-family: 'Poppins', sans-serif;
+            background-color: var(--bg); color: var(--text);
+            padding-bottom: 50px;
+        }
+
+        header {
+            background-color: var(--primary); color: white;
+            text-align: center; padding: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 { margin: 0; font-size: 1.8rem; }
+        .subtitle { font-size: 0.95rem; font-weight: 300; margin-top: 5px; opacity: 0.9; }
+        
+        .nav-tabs {
+            display: flex; justify-content: center; gap: 10px;
+            background: white; padding: 15px 10px;
+            position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--bg); border: 2px solid var(--secondary);
+            color: var(--primary); padding: 8px 15px; border-radius: 20px;
+            cursor: pointer; font-weight: 600; transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .tab-btn.active { background: var(--secondary); color: white; }
+
+        .container { max-width: 800px; margin: 20px auto; padding: 0 15px; }
+        .section { display: none; animation: fadeIn 0.4s ease; }
+        .section.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .user-selector {
+            width: 100%; padding: 12px; font-size: 1.1rem;
+            border-radius: 10px; border: 2px solid var(--secondary);
+            margin-bottom: 10px; font-family: inherit; font-weight: bold;
+            background: white; color: var(--primary);
+        }
+
+        .btn-whatsapp {
+            width: 100%; padding: 12px; background: #25D366; color: white; border: none;
+            border-radius: 10px; font-size: 1rem; font-weight: bold; cursor: pointer;
+            margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: 0.2s;
+        }
+        .btn-whatsapp:hover { background: #1ebe5d; }
+
+        .jornada-title {
+            background: var(--primary); color: white; padding: 10px;
+            border-radius: 8px; text-align: center; margin: 25px 0 15px 0;
+            font-size: 1.2rem; font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .match-card {
+            background: white; border-radius: 15px; padding: 15px;
+            margin-bottom: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center; border-left: 5px solid var(--secondary);
+        }
+
+        .match-date { font-size: 0.8rem; color: #777; margin-bottom: 10px; text-transform: uppercase; font-weight: bold; }
+        
+        .teams {
+            display: flex; justify-content: space-between; align-items: center;
+            font-weight: 600; font-size: 1.1rem; margin-bottom: 15px;
+        }
+
+        .team { flex: 1; text-align: center; color: var(--primary); }
+        .vs { font-size: 0.9rem; color: #aaa; margin: 0 10px; }
+
+        .btn-group { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; }
+        
+        .pred-btn {
+            flex: 1; max-width: 120px; padding: 10px; border: 2px solid #ddd;
+            background: white; border-radius: 8px; font-weight: bold; font-size: 1.1rem;
+            cursor: pointer; transition: 0.2s; color: #555;
+        }
+        .pred-btn.selected { background: var(--win); border-color: var(--win); color: white; }
+
+        .method-group { display: flex; justify-content: center; gap: 8px; }
+        
+        .method-btn {
+            flex: 1; max-width: 90px; padding: 6px; border: 1px solid #ccc;
+            background: #f9f9f9; border-radius: 6px; font-weight: 600; font-size: 0.85rem;
+            cursor: pointer; transition: 0.2s; color: #666;
+        }
+        .method-btn.selected { background: var(--secondary); border-color: var(--secondary); color: white; }
+
+        .ranking-table {
+            width: 100%; border-collapse: collapse; background: white;
+            border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .ranking-table th, .ranking-table td { padding: 15px; text-align: center; border-bottom: 1px solid #eee; }
+        .ranking-table th { background: var(--primary); color: white; }
+        .ranking-table tr:nth-child(1) td { font-weight: bold; font-size: 1.2rem; background: #fff9e6; color: #d4af37; }
+        .ranking-table tr:nth-child(2) td { font-weight: bold; background: #f5f5f5; color: #757575; }
+        .ranking-table tr:nth-child(3) td { font-weight: bold; background: #fff0f0; color: #cd7f32; }
+
+        .btn-clear {
+            width: 100%; padding: 15px; background: #e63946; color: white; border: none;
+            border-radius: 10px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🏆 Porra Mundial 2026</h1>
+        <div class="subtitle">Acierto Ganador (1 pt) | Acierto Método (+0.5 pts)</div>
+    </header>
+
+    <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('predicciones')">📋 Predicciones</button>
+        <button class="tab-btn" onclick="switchTab('resultados')">⚽ Resultados Reales</button>
+        <button class="tab-btn" onclick="switchTab('clasificacion')">🏅 Clasificación</button>
+    </nav>
+
+    <div class="container">
+        <div id="predicciones" class="section active">
+            <h2 style="font-size: 1.2rem;">¿De quién es esta porra?</h2>
+            <select id="userSelect" class="user-selector" onchange="renderMatches('predicciones')">
+                <option value="Álex">Álex</option>
+                <option value="Guille">Guille</option>
+                <option value="Sergio">Sergio</option>
+                <option value="Carles">Carles</option>
+                <option value="Josep">Josep</option>
+                <option value="Jaime">Jaime</option>
+                <option value="Tama">Tama</option>
+                <option value="Jaume">Jaume</option>
+            </select>
+            
+            <button class="btn-whatsapp" onclick="enviarWhatsApp()">📲 Enviar mis predicciones a Carles</button>
+            
+            <div id="matches-container-preds"></div>
+        </div>
+
+        <div id="resultados" class="section">
+            <h2 style="font-size: 1.2rem; text-align:center;">Marca cómo quedaron en la realidad</h2>
+            <p style="text-align:center; font-size:0.9rem; color:#666;">(Solo el admin debería rellenar esto)</p>
+            <div id="matches-container-reales"></div>
+        </div>
+
+        <div id="clasificacion" class="section">
+            <h2 style="text-align:center;">Tabla de Puntuaciones</h2>
+            <table class="ranking-table">
+                <thead>
+                    <tr>
+                        <th>Pos</th>
+                        <th>Jugador</th>
+                        <th>Puntos</th>
+                    </tr>
+                </thead>
+                <tbody id="ranking-body"></tbody>
+            </table>
+            
+            <button class="btn-clear" onclick="limpiarDatos()">⚠️ Borrar datos de mi dispositivo</button>
+        </div>
+    </div>
+
+    <script>
+        const amigos = ['Álex', 'Guille', 'Sergio', 'Carles', 'Josep', 'Jaime', 'Tama', 'Jaume'];
+        const rondasEliminatorias = ['Dieciseisavos', 'Octavos de Final', 'Cuartos de Final', 'Semifinales', 'Final y 3º Puesto'];
+
+        // Base de datos ordenada cronológicamente (manteniendo las IDs del cuadro oficial)
+        const partidos = [
+            // DIECISEISAVOS (Ordenados por fecha y hora)
+            { id: 75, ronda: 'Dieciseisavos', eq1: 'SUDÁFRICA', eq2: 'CANADÁ', fecha: '28/06/2026 21:00' },
+            { id: 81, ronda: 'Dieciseisavos', eq1: 'BRASIL', eq2: 'JAPÓN', fecha: '29/06/2026 19:00' },
+            { id: 73, ronda: 'Dieciseisavos', eq1: 'ALEMANIA', eq2: 'PARAGUAY', fecha: '29/06/2026 22:30' },
+            { id: 76, ronda: 'Dieciseisavos', eq1: 'PAÍSES BAJOS', eq2: 'MARRUECOS', fecha: '30/06/2026 03:00' },
+            { id: 82, ronda: 'Dieciseisavos', eq1: 'C. DE MARFIL', eq2: 'NORUEGA', fecha: '30/06/2026 19:00' },
+            { id: 74, ronda: 'Dieciseisavos', eq1: 'FRANCIA', eq2: 'SUECIA', fecha: '30/06/2026 23:00' },
+            { id: 83, ronda: 'Dieciseisavos', eq1: 'MÉXICO', eq2: 'ECUADOR', fecha: '01/07/2026 03:00' },
+            { id: 84, ronda: 'Dieciseisavos', eq1: 'INGLATERRA', eq2: 'RD CONGO', fecha: '01/07/2026 18:00' },
+            { id: 80, ronda: 'Dieciseisavos', eq1: 'BÉLGICA', eq2: 'SENEGAL', fecha: '01/07/2026 22:00' },
+            { id: 79, ronda: 'Dieciseisavos', eq1: 'EE.UU.', eq2: 'BOSNIA', fecha: '02/07/2026 02:00' },
+            { id: 78, ronda: 'Dieciseisavos', eq1: 'ESPAÑA', eq2: 'AUSTRIA', fecha: '02/07/2026 21:00' },
+            { id: 77, ronda: 'Dieciseisavos', eq1: 'PORTUGAL', eq2: 'CROACIA', fecha: '03/07/2026 01:00' },
+            { id: 87, ronda: 'Dieciseisavos', eq1: 'SUIZA', eq2: 'ARGELIA', fecha: '03/07/2026 05:00' },
+            { id: 86, ronda: 'Dieciseisavos', eq1: 'AUSTRALIA', eq2: 'EGIPTO', fecha: '03/07/2026 20:00' },
+            { id: 85, ronda: 'Dieciseisavos', eq1: 'ARGENTINA', eq2: 'CABO VERDE', fecha: '04/07/2026 00:00' },
+            { id: 88, ronda: 'Dieciseisavos', eq1: 'COLOMBIA', eq2: 'GHANA', fecha: '04/07/2026 03:30' },
+
+            // OCTAVOS (Vinculados a los orígenes para avanzar automáticamente)
+            { id: 89, ronda: 'Octavos de Final', origen1: 73, origen2: 74, fecha: '06/07/2026' },
+            { id: 90, ronda: 'Octavos de Final', origen1: 75, origen2: 76, fecha: '06/07/2026' },
+            { id: 91, ronda: 'Octavos de Final', origen1: 77, origen2: 78, fecha: '07/07/2026' },
+            { id: 92, ronda: 'Octavos de Final', origen1: 79, origen2: 80, fecha: '07/07/2026' },
+            { id: 93, ronda: 'Octavos de Final', origen1: 81, origen2: 82, fecha: '08/07/2026' },
+            { id: 94, ronda: 'Octavos de Final', origen1: 83, origen2: 84, fecha: '08/07/2026' },
+            { id: 95, ronda: 'Octavos de Final', origen1: 85, origen2: 86, fecha: '09/07/2026' },
+            { id: 96, ronda: 'Octavos de Final', origen1: 87, origen2: 88, fecha: '09/07/2026' },
+
+            // CUARTOS, SEMIS Y FINAL...
+            { id: 97, ronda: 'Cuartos de Final', origen1: 89, origen2: 90, fecha: '11/07/2026' },
+            { id: 98, ronda: 'Cuartos de Final', origen1: 91, origen2: 92, fecha: '11/07/2026' },
+            { id: 99, ronda: 'Cuartos de Final', origen1: 93, origen2: 94, fecha: '12/07/2026' },
+            { id: 100, ronda: 'Cuartos de Final', origen1: 95, origen2: 96, fecha: '12/07/2026' },
+            { id: 101, ronda: 'Semifinales', origen1: 97, origen2: 98, fecha: '14/07/2026' },
+            { id: 102, ronda: 'Semifinales', origen1: 99, origen2: 100, fecha: '15/07/2026' },
+            { id: 103, ronda: 'Final y 3º Puesto', origen1: 101, tipoOrigen1: 'perdedor', origen2: 102, tipoOrigen2: 'perdedor', fecha: '18/07/2026' },
+            { id: 104, ronda: 'Final y 3º Puesto', origen1: 101, tipoOrigen1: 'ganador', origen2: 102, tipoOrigen2: 'ganador', fecha: '19/07/2026' }
+        ];
+
+        let datos = JSON.parse(localStorage.getItem('porra_2026_fase2')) || {
+            predicciones: {}, resultadosReales: {}
+        };
+
+        amigos.forEach(amigo => {
+            if (!datos.predicciones[amigo]) datos.predicciones[amigo] = {};
+        });
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+
+            if (tabId === 'predicciones') renderMatches('predicciones');
+            if (tabId === 'resultados') renderMatches('resultados');
+            if (tabId === 'clasificacion') calcularClasificacion();
+        }
+
+        // --- LÓGICA PARA ARRASTRAR NOMBRES DINÁMICAMENTE ---
+        function obtenerNombreEquipo(partido, numEquipo, modo, usuario) {
+            let origenId = numEquipo === 1 ? partido.origen1 : partido.origen2;
+            let tipoOrigen = numEquipo === 1 ? (partido.tipoOrigen1 || 'ganador') : (partido.tipoOrigen2 || 'ganador');
+            
+            // Si es de Dieciseisavos (no tiene origen), devolvemos su nombre fijo
+            if (!origenId) return numEquipo === 1 ? partido.eq1 : partido.eq2;
+
+            let partidoOrigen = partidos.find(p => p.id === origenId);
+            let dict = modo === 'predicciones' ? datos.predicciones[usuario] : datos.resultadosReales;
+            let seleccionOrigen = dict && dict[origenId] ? dict[origenId].ganador : null;
+
+            if (seleccionOrigen) {
+                let equipoAvanza = tipoOrigen === 'ganador' ? seleccionOrigen : (seleccionOrigen === '1' ? '2' : '1');
+                return obtenerNombreEquipo(partidoOrigen, parseInt(equipoAvanza), modo, usuario);
+            } else {
+                return tipoOrigen === 'ganador' ? `Ganador P${origenId}` : `Perdedor P${origenId}`;
+            }
+        }
+
+        function renderMatches(modo) {
+            let container = modo === 'predicciones' ? document.getElementById('matches-container-preds') : document.getElementById('matches-container-reales');
+            container.innerHTML = '';
+            const currentUser = document.getElementById('userSelect').value;
+
+            rondasEliminatorias.forEach(nombreRonda => {
+                const partidosRonda = partidos.filter(p => p.ronda === nombreRonda);
+                if (partidosRonda.length > 0) {
+                    const tituloRonda = document.createElement('div');
+                    tituloRonda.className = 'jornada-title';
+                    tituloRonda.innerText = nombreRonda;
+                    container.appendChild(tituloRonda);
+
+                    partidosRonda.forEach(p => {
+                        let dataActual = modo === 'predicciones' ? (datos.predicciones[currentUser][p.id] || {}) : (datos.resultadosReales[p.id] || {});
+                        let ganador = dataActual.ganador || '';
+                        let metodo = dataActual.metodo || '';
+
+                        // Extraemos el nombre resuelto de los equipos para esta ronda
+                        let eq1Nombre = obtenerNombreEquipo(p, 1, modo, currentUser);
+                        let eq2Nombre = obtenerNombreEquipo(p, 2, modo, currentUser);
+
+                        const card = document.createElement('div');
+                        card.className = 'match-card';
+                        card.innerHTML = `
+                            <div class="match-date">${p.fecha}</div>
+                            <div class="teams">
+                                <div class="team">${eq1Nombre}</div>
+                                <div class="vs">VS</div>
+                                <div class="team">${eq2Nombre}</div>
+                            </div>
+                            <div class="btn-group">
+                                <button class="pred-btn ${ganador === '1' ? 'selected' : ''}" onclick="setPrediction(${p.id}, 'ganador', '1', '${modo}')">Gana 1</button>
+                                <button class="pred-btn ${ganador === '2' ? 'selected' : ''}" onclick="setPrediction(${p.id}, 'ganador', '2', '${modo}')">Gana 2</button>
+                            </div>
+                            <div class="method-group">
+                                <button class="method-btn ${metodo === '90' ? 'selected' : ''}" onclick="setPrediction(${p.id}, 'metodo', '90', '${modo}')">90 min</button>
+                                <button class="method-btn ${metodo === 'PRO' ? 'selected' : ''}" onclick="setPrediction(${p.id}, 'metodo', 'PRO', '${modo}')">Prórroga</button>
+                                <button class="method-btn ${metodo === 'PEN' ? 'selected' : ''}" onclick="setPrediction(${p.id}, 'metodo', 'PEN', '${modo}')">Penaltis</button>
+                            </div>
+                        `;
+                        container.appendChild(card);
+                    });
+                }
+            });
+        }
+
+        function setPrediction(idPartido, tipo, valor, modo) {
+            const currentUser = document.getElementById('userSelect').value;
+            let targetDict = modo === 'predicciones' ? datos.predicciones[currentUser] : datos.resultadosReales;
+            
+            if (!targetDict[idPartido]) targetDict[idPartido] = { ganador: '', metodo: '' };
+
+            if (targetDict[idPartido][tipo] === valor) {
+                targetDict[idPartido][tipo] = ''; // Desmarcar si ya estaba seleccionado
+            } else {
+                targetDict[idPartido][tipo] = valor;
+            }
+            
+            guardarDatos();
+            renderMatches(modo);
+        }
+
+        function enviarWhatsApp() {
+            const currentUser = document.getElementById('userSelect').value;
+            const preds = datos.predicciones[currentUser];
+            let faltan = false;
+
+            let texto = `🏆 *PORRA DE ${currentUser.toUpperCase()} (ELIMINATORIAS)* 🏆\n\n`;
+            
+            rondasEliminatorias.forEach(nombreRonda => {
+                const partidosRonda = partidos.filter(p => p.ronda === nombreRonda);
+                if(partidosRonda.length > 0) {
+                    texto += `📍 *${nombreRonda.toUpperCase()}*\n`;
+                    partidosRonda.forEach(p => {
+                        let obj = preds[p.id] || {};
+                        let gan = obj.ganador || '❓';
+                        let met = obj.metodo || '❓';
+                        if(gan === '❓' || met === '❓') faltan = true;
+                        
+                        let eq1Nombre = obtenerNombreEquipo(p, 1, 'predicciones', currentUser);
+                        let eq2Nombre = obtenerNombreEquipo(p, 2, 'predicciones', currentUser);
+
+                        let teamStr = gan === '1' ? eq1Nombre : (gan === '2' ? eq2Nombre : '❓');
+                        let metStr = met === '90' ? '90 min' : (met === 'PRO' ? 'Prórroga' : (met === 'PEN' ? 'Penaltis' : '❓'));
+                        
+                        texto += `${eq1Nombre} vs ${eq2Nombre} ➡️ *Pasa ${teamStr}* (${metStr})\n`;
+                    });
+                    texto += `\n`;
+                }
+            });
+
+            if(faltan) {
+                if(!confirm("¡Aún tienes partidos sin predecir o sin marcar el método! ¿Seguro que quieres enviar el mensaje así?")) return;
+            }
+
+            const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(texto)}`;
+            window.open(url, '_blank');
+        }
+
+        function calcularClasificacion() {
+            let ranking = [];
+
+            amigos.forEach(amigo => {
+                let puntos = 0;
+                let preds = datos.predicciones[amigo];
+                
+                partidos.forEach(p => {
+                    let real = datos.resultadosReales[p.id] || {};
+                    let apostado = preds[p.id] || {};
+                    
+                    // Solo suma si los resultados reales tienen un ganador marcado y el usuario ha apostado un ganador
+                    if (real.ganador && apostado.ganador) {
+                        if (real.ganador === apostado.ganador) {
+                            puntos += 1; // 1 punto por acertar ganador
+                            
+                            // Si acierta ganador, comprobamos si también acierta método
+                            if (real.metodo && apostado.metodo && real.metodo === apostado.metodo) {
+                                puntos += 0.5; // 0.5 puntos extra
+                            }
+                        }
+                    }
+                });
+
+                ranking.push({ nombre: amigo, puntos: puntos });
+            });
+
+            ranking.sort((a, b) => b.puntos - a.puntos);
+
+            const tbody = document.getElementById('ranking-body');
+            tbody.innerHTML = '';
+
+            ranking.forEach((jugador, index) => {
+                let medalla = index + 1;
+                if(index === 0) medalla = '🥇';
+                if(index === 1) medalla = '🥈';
+                if(index === 2) medalla = '🥉';
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${medalla}</td>
+                        <td>${jugador.nombre}</td>
+                        <td>${jugador.puntos}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        function guardarDatos() { localStorage.setItem('porra_2026_fase2', JSON.stringify(datos)); }
+
+        function limpiarDatos() {
+            if(confirm('⚠️ ¿Borrar todos los datos de TU dispositivo?')) {
+                localStorage.removeItem('porra_2026_fase2');
+                location.reload();
+            }
+        }
+
+        renderMatches('predicciones');
+    </script>
+</body>
+</html>
