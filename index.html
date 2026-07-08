@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🏆 Porra Mundial 2026 - Eliminatorias</title>
+    <title>🏆 Porra Mundial 2026 - Cuartos y Final</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -85,12 +85,20 @@
         .match-date { font-size: 0.8rem; color: #777; margin-bottom: 10px; text-transform: uppercase; font-weight: bold; }
         
         .teams {
-            display: flex; justify-content: space-between; align-items: center;
+            display: flex; justify-content: center; align-items: center; gap: 10px;
             font-weight: 600; font-size: 1.1rem; margin-bottom: 15px;
         }
 
         .team { flex: 1; text-align: center; color: var(--primary); }
-        .vs { font-size: 0.9rem; color: #aaa; margin: 0 10px; }
+        
+        .res-input {
+            width: 45px; height: 45px; text-align: center; font-size: 1.2rem;
+            font-weight: bold; border: 2px solid #ddd; border-radius: 8px;
+            color: var(--text); background: #f9f9f9;
+        }
+        .res-input:focus { border-color: var(--secondary); outline: none; background: white; }
+
+        .vs { font-size: 0.9rem; color: #aaa; font-weight: normal; }
 
         .btn-group { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; }
         
@@ -131,7 +139,7 @@
 
     <header>
         <h1>🏆 Porra Mundial 2026</h1>
-        <div class="subtitle">Acierto Ganador (1 pt) | Acierto Método (+0.5 pts)</div>
+        <div class="subtitle">Avanza (1pt) | Método (1pt) | Goles Exactos (1pt)</div>
     </header>
 
     <nav class="nav-tabs">
@@ -155,7 +163,6 @@
             </select>
             
             <button class="btn-whatsapp" onclick="enviarWhatsApp()">📲 Enviar mis predicciones a Carles</button>
-            
             <div id="matches-container-preds"></div>
         </div>
 
@@ -166,7 +173,7 @@
         </div>
 
         <div id="clasificacion" class="section">
-            <h2 style="text-align:center;">Tabla de Puntuaciones</h2>
+            <h2 style="text-align:center;">Tabla de Puntuaciones Global</h2>
             <table class="ranking-table">
                 <thead>
                     <tr>
@@ -184,50 +191,39 @@
 
     <script>
         const amigos = ['Álex', 'Guille', 'Sergio', 'Carles', 'Josep', 'Jaime', 'Tama', 'Jaume'];
-        const rondasEliminatorias = ['Dieciseisavos', 'Octavos de Final', 'Cuartos de Final', 'Semifinales', 'Final y 3º Puesto'];
+        
+        const rondasVisibles = ['Cuartos de Final', 'Semifinales', 'Final y 3º Puesto'];
 
-        // Base de datos ordenada cronológicamente (manteniendo las IDs del cuadro oficial)
+        // --- PUNTUACIÓN HISTÓRICA ACUMULADA ---
+        const puntosBase = {
+            'Álex': 28.5,
+            'Carles': 26.5,
+            'Guille': 26,
+            'Sergio': 24.5,
+            'Josep': 24,
+            'Jaime': 22.5,
+            'Tama': 0, 
+            'Jaume': 0
+        };
+
+        // Nuevos cruces de Cuartos de Final
         const partidos = [
-            // DIECISEISAVOS (Ordenados por fecha y hora)
-            { id: 75, ronda: 'Dieciseisavos', eq1: 'SUDÁFRICA', eq2: 'CANADÁ', fecha: '28/06/2026 21:00' },
-            { id: 81, ronda: 'Dieciseisavos', eq1: 'BRASIL', eq2: 'JAPÓN', fecha: '29/06/2026 19:00' },
-            { id: 73, ronda: 'Dieciseisavos', eq1: 'ALEMANIA', eq2: 'PARAGUAY', fecha: '29/06/2026 22:30' },
-            { id: 76, ronda: 'Dieciseisavos', eq1: 'PAÍSES BAJOS', eq2: 'MARRUECOS', fecha: '30/06/2026 03:00' },
-            { id: 82, ronda: 'Dieciseisavos', eq1: 'C. DE MARFIL', eq2: 'NORUEGA', fecha: '30/06/2026 19:00' },
-            { id: 74, ronda: 'Dieciseisavos', eq1: 'FRANCIA', eq2: 'SUECIA', fecha: '30/06/2026 23:00' },
-            { id: 83, ronda: 'Dieciseisavos', eq1: 'MÉXICO', eq2: 'ECUADOR', fecha: '01/07/2026 03:00' },
-            { id: 84, ronda: 'Dieciseisavos', eq1: 'INGLATERRA', eq2: 'RD CONGO', fecha: '01/07/2026 18:00' },
-            { id: 80, ronda: 'Dieciseisavos', eq1: 'BÉLGICA', eq2: 'SENEGAL', fecha: '01/07/2026 22:00' },
-            { id: 79, ronda: 'Dieciseisavos', eq1: 'EE.UU.', eq2: 'BOSNIA', fecha: '02/07/2026 02:00' },
-            { id: 78, ronda: 'Dieciseisavos', eq1: 'ESPAÑA', eq2: 'AUSTRIA', fecha: '02/07/2026 21:00' },
-            { id: 77, ronda: 'Dieciseisavos', eq1: 'PORTUGAL', eq2: 'CROACIA', fecha: '03/07/2026 01:00' },
-            { id: 87, ronda: 'Dieciseisavos', eq1: 'SUIZA', eq2: 'ARGELIA', fecha: '03/07/2026 05:00' },
-            { id: 86, ronda: 'Dieciseisavos', eq1: 'AUSTRALIA', eq2: 'EGIPTO', fecha: '03/07/2026 20:00' },
-            { id: 85, ronda: 'Dieciseisavos', eq1: 'ARGENTINA', eq2: 'CABO VERDE', fecha: '04/07/2026 00:00' },
-            { id: 88, ronda: 'Dieciseisavos', eq1: 'COLOMBIA', eq2: 'GHANA', fecha: '04/07/2026 03:30' },
-
-            // OCTAVOS (Vinculados a los orígenes para avanzar automáticamente)
-            { id: 89, ronda: 'Octavos de Final', origen1: 73, origen2: 74, fecha: '06/07/2026' },
-            { id: 90, ronda: 'Octavos de Final', origen1: 75, origen2: 76, fecha: '06/07/2026' },
-            { id: 91, ronda: 'Octavos de Final', origen1: 77, origen2: 78, fecha: '07/07/2026' },
-            { id: 92, ronda: 'Octavos de Final', origen1: 79, origen2: 80, fecha: '07/07/2026' },
-            { id: 93, ronda: 'Octavos de Final', origen1: 81, origen2: 82, fecha: '08/07/2026' },
-            { id: 94, ronda: 'Octavos de Final', origen1: 83, origen2: 84, fecha: '08/07/2026' },
-            { id: 95, ronda: 'Octavos de Final', origen1: 85, origen2: 86, fecha: '09/07/2026' },
-            { id: 96, ronda: 'Octavos de Final', origen1: 87, origen2: 88, fecha: '09/07/2026' },
-
-            // CUARTOS, SEMIS Y FINAL...
-            { id: 97, ronda: 'Cuartos de Final', origen1: 89, origen2: 90, fecha: '11/07/2026' },
-            { id: 98, ronda: 'Cuartos de Final', origen1: 91, origen2: 92, fecha: '11/07/2026' },
-            { id: 99, ronda: 'Cuartos de Final', origen1: 93, origen2: 94, fecha: '12/07/2026' },
-            { id: 100, ronda: 'Cuartos de Final', origen1: 95, origen2: 96, fecha: '12/07/2026' },
+            // CUARTOS DE FINAL REALES
+            { id: 97, ronda: 'Cuartos de Final', eq1: 'FRANCIA', eq2: 'MARRUECOS', fecha: '11/07/2026' },
+            { id: 98, ronda: 'Cuartos de Final', eq1: 'ESPAÑA', eq2: 'BÉLGICA', fecha: '11/07/2026' },
+            { id: 99, ronda: 'Cuartos de Final', eq1: 'INGLATERRA', eq2: 'NORUEGA', fecha: '12/07/2026' },
+            { id: 100, ronda: 'Cuartos de Final', eq1: 'ARGENTINA', eq2: 'SUIZA', fecha: '12/07/2026' },
+            
+            // SEMIFINALES (Vinculados a Cuartos)
             { id: 101, ronda: 'Semifinales', origen1: 97, origen2: 98, fecha: '14/07/2026' },
             { id: 102, ronda: 'Semifinales', origen1: 99, origen2: 100, fecha: '15/07/2026' },
+            
+            // FINAL Y 3º PUESTO
             { id: 103, ronda: 'Final y 3º Puesto', origen1: 101, tipoOrigen1: 'perdedor', origen2: 102, tipoOrigen2: 'perdedor', fecha: '18/07/2026' },
             { id: 104, ronda: 'Final y 3º Puesto', origen1: 101, tipoOrigen1: 'ganador', origen2: 102, tipoOrigen2: 'ganador', fecha: '19/07/2026' }
         ];
 
-        let datos = JSON.parse(localStorage.getItem('porra_2026_fase2')) || {
+        let datos = JSON.parse(localStorage.getItem('porra_2026_cuartos')) || {
             predicciones: {}, resultadosReales: {}
         };
 
@@ -246,12 +242,10 @@
             if (tabId === 'clasificacion') calcularClasificacion();
         }
 
-        // --- LÓGICA PARA ARRASTRAR NOMBRES DINÁMICAMENTE ---
         function obtenerNombreEquipo(partido, numEquipo, modo, usuario) {
             let origenId = numEquipo === 1 ? partido.origen1 : partido.origen2;
             let tipoOrigen = numEquipo === 1 ? (partido.tipoOrigen1 || 'ganador') : (partido.tipoOrigen2 || 'ganador');
             
-            // Si es de Dieciseisavos (no tiene origen), devolvemos su nombre fijo
             if (!origenId) return numEquipo === 1 ? partido.eq1 : partido.eq2;
 
             let partidoOrigen = partidos.find(p => p.id === origenId);
@@ -271,7 +265,7 @@
             container.innerHTML = '';
             const currentUser = document.getElementById('userSelect').value;
 
-            rondasEliminatorias.forEach(nombreRonda => {
+            rondasVisibles.forEach(nombreRonda => {
                 const partidosRonda = partidos.filter(p => p.ronda === nombreRonda);
                 if (partidosRonda.length > 0) {
                     const tituloRonda = document.createElement('div');
@@ -283,8 +277,9 @@
                         let dataActual = modo === 'predicciones' ? (datos.predicciones[currentUser][p.id] || {}) : (datos.resultadosReales[p.id] || {});
                         let ganador = dataActual.ganador || '';
                         let metodo = dataActual.metodo || '';
+                        let res1 = dataActual.res1 !== undefined ? dataActual.res1 : '';
+                        let res2 = dataActual.res2 !== undefined ? dataActual.res2 : '';
 
-                        // Extraemos el nombre resuelto de los equipos para esta ronda
                         let eq1Nombre = obtenerNombreEquipo(p, 1, modo, currentUser);
                         let eq2Nombre = obtenerNombreEquipo(p, 2, modo, currentUser);
 
@@ -292,15 +287,20 @@
                         card.className = 'match-card';
                         card.innerHTML = `
                             <div class="match-date">${p.fecha}</div>
+                            
                             <div class="teams">
                                 <div class="team">${eq1Nombre}</div>
-                                <div class="vs">VS</div>
+                                <input type="number" min="0" class="res-input" value="${res1}" placeholder="-" onchange="setPrediction(${p.id}, 'res1', this.value, '${modo}')">
+                                <div class="vs">vs</div>
+                                <input type="number" min="0" class="res-input" value="${res2}" placeholder="-" onchange="setPrediction(${p.id}, 'res2', this.value, '${modo}')">
                                 <div class="team">${eq2Nombre}</div>
                             </div>
+                            
                             <div class="btn-group">
-                                <button class="pred-btn ${ganador === '1' ? 'selected' : ''}" onclick="setPrediction(${p.id}, 'ganador', '1', '${modo}')">Gana 1</button>
-                                <button class="pred-btn ${ganador === '2' ? 'selected' : ''}" onclick="setPrediction(${p.id}, 'ganador', '2', '${modo}')">Gana 2</button>
+                                <button class="pred-btn ${ganador === '1' ? 'selected' : ''}" onclick="setPrediction(${p.id}, 'ganador', '1', '${modo}')">Avanza 1</button>
+                                <button class="pred-btn ${ganador === '2' ? 'selected' : ''}" onclick="setPrediction(${p.id}, 'ganador', '2', '${modo}')">Avanza 2</button>
                             </div>
+                            
                             <div class="method-group">
                                 <button class="method-btn ${metodo === '90' ? 'selected' : ''}" onclick="setPrediction(${p.id}, 'metodo', '90', '${modo}')">90 min</button>
                                 <button class="method-btn ${metodo === 'PRO' ? 'selected' : ''}" onclick="setPrediction(${p.id}, 'metodo', 'PRO', '${modo}')">Prórroga</button>
@@ -319,14 +319,18 @@
             
             if (!targetDict[idPartido]) targetDict[idPartido] = { ganador: '', metodo: '' };
 
-            if (targetDict[idPartido][tipo] === valor) {
-                targetDict[idPartido][tipo] = ''; // Desmarcar si ya estaba seleccionado
-            } else {
+            if (tipo === 'res1' || tipo === 'res2') {
                 targetDict[idPartido][tipo] = valor;
+            } else {
+                if (targetDict[idPartido][tipo] === valor) {
+                    targetDict[idPartido][tipo] = ''; 
+                } else {
+                    targetDict[idPartido][tipo] = valor;
+                }
+                renderMatches(modo); 
             }
             
             guardarDatos();
-            renderMatches(modo);
         }
 
         function enviarWhatsApp() {
@@ -334,9 +338,9 @@
             const preds = datos.predicciones[currentUser];
             let faltan = false;
 
-            let texto = `🏆 *PORRA DE ${currentUser.toUpperCase()} (ELIMINATORIAS)* 🏆\n\n`;
+            let texto = `🏆 *PORRA DE ${currentUser.toUpperCase()} (CUARTOS Y FINAL)* 🏆\n\n`;
             
-            rondasEliminatorias.forEach(nombreRonda => {
+            rondasVisibles.forEach(nombreRonda => {
                 const partidosRonda = partidos.filter(p => p.ronda === nombreRonda);
                 if(partidosRonda.length > 0) {
                     texto += `📍 *${nombreRonda.toUpperCase()}*\n`;
@@ -344,7 +348,10 @@
                         let obj = preds[p.id] || {};
                         let gan = obj.ganador || '❓';
                         let met = obj.metodo || '❓';
-                        if(gan === '❓' || met === '❓') faltan = true;
+                        let r1 = obj.res1 !== undefined && obj.res1 !== '' ? obj.res1 : '❓';
+                        let r2 = obj.res2 !== undefined && obj.res2 !== '' ? obj.res2 : '❓';
+                        
+                        if(gan === '❓' || met === '❓' || r1 === '❓' || r2 === '❓') faltan = true;
                         
                         let eq1Nombre = obtenerNombreEquipo(p, 1, 'predicciones', currentUser);
                         let eq2Nombre = obtenerNombreEquipo(p, 2, 'predicciones', currentUser);
@@ -352,14 +359,13 @@
                         let teamStr = gan === '1' ? eq1Nombre : (gan === '2' ? eq2Nombre : '❓');
                         let metStr = met === '90' ? '90 min' : (met === 'PRO' ? 'Prórroga' : (met === 'PEN' ? 'Penaltis' : '❓'));
                         
-                        texto += `${eq1Nombre} vs ${eq2Nombre} ➡️ *Pasa ${teamStr}* (${metStr})\n`;
+                        texto += `${eq1Nombre} [${r1}] - [${r2}] ${eq2Nombre}\n➡️ *Pasa ${teamStr}* (${metStr})\n\n`;
                     });
-                    texto += `\n`;
                 }
             });
 
             if(faltan) {
-                if(!confirm("¡Aún tienes partidos sin predecir o sin marcar el método! ¿Seguro que quieres enviar el mensaje así?")) return;
+                if(!confirm("¡Tienes partidos sin completar (goles, ganador o método)! ¿Enviar así?")) return;
             }
 
             const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(texto)}`;
@@ -370,21 +376,28 @@
             let ranking = [];
 
             amigos.forEach(amigo => {
-                let puntos = 0;
-                let preds = datos.predicciones[amigo];
+                // Empezamos a contar desde los puntos base históricos que hemos guardado
+                let puntos = puntosBase[amigo] || 0;
+                let preds = datos.predicciones[amigo] || {};
                 
                 partidos.forEach(p => {
                     let real = datos.resultadosReales[p.id] || {};
                     let apostado = preds[p.id] || {};
                     
-                    // Solo suma si los resultados reales tienen un ganador marcado y el usuario ha apostado un ganador
-                    if (real.ganador && apostado.ganador) {
-                        if (real.ganador === apostado.ganador) {
-                            puntos += 1; // 1 punto por acertar ganador
-                            
-                            // Si acierta ganador, comprobamos si también acierta método
-                            if (real.metodo && apostado.metodo && real.metodo === apostado.metodo) {
-                                puntos += 0.5; // 0.5 puntos extra
+                    // La regla de oro: Solo se miran los bonus si aciertas quién pasa
+                    if (real.ganador && apostado.ganador && real.ganador === apostado.ganador) {
+                        puntos += 1; // +1 pt por acertar ganador
+                        
+                        // BONUS 1: +1 pt por acertar método (90', Prórroga, Penaltis)
+                        if (real.metodo && apostado.metodo && real.metodo === apostado.metodo) {
+                            puntos += 1; 
+                        }
+                        
+                        // BONUS 2: +1 pt por resultado exacto de goles
+                        if (real.res1 !== undefined && real.res2 !== undefined && real.res1 !== '' && real.res2 !== '' &&
+                            apostado.res1 !== undefined && apostado.res2 !== undefined && apostado.res1 !== '' && apostado.res2 !== '') {
+                            if (real.res1 === apostado.res1 && real.res2 === apostado.res2) {
+                                puntos += 1;
                             }
                         }
                     }
@@ -414,11 +427,11 @@
             });
         }
 
-        function guardarDatos() { localStorage.setItem('porra_2026_fase2', JSON.stringify(datos)); }
+        function guardarDatos() { localStorage.setItem('porra_2026_cuartos', JSON.stringify(datos)); }
 
         function limpiarDatos() {
             if(confirm('⚠️ ¿Borrar todos los datos de TU dispositivo?')) {
-                localStorage.removeItem('porra_2026_fase2');
+                localStorage.removeItem('porra_2026_cuartos');
                 location.reload();
             }
         }
